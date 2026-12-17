@@ -1,0 +1,124 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "listing check app",
+  "version": "2.1"
+ },
+ "paths": {
+  "/": {
+   "get": {
+    "summary": "The page",
+    "security": []
+   },
+   "post": {
+    "summary": "The form sends one input",
+    "security": []
+   }
+  },
+  "/api/answer": {
+   "get": {
+    "summary": "One saved answer by its id",
+    "security": []
+   }
+  },
+  "/api/batch": {
+   "post": {
+    "summary": "Up to 20 inputs in one call",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/docs": {
+   "get": {
+    "summary": "Every route of the app",
+    "security": []
+   }
+  },
+  "/api/export.csv": {
+   "get": {
+    "summary": "Every answer as CSV for a spreadsheet",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/predict": {
+   "post": {
+    "summary": "One answer for one JSON input",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/range": {
+   "get": {
+    "summary": "Answers by a range of ids (at most 50)",
+    "security": []
+   }
+  },
+  "/api/recent": {
+   "get": {
+    "summary": "The 10 newest answers",
+    "security": []
+   }
+  },
+  "/api/search": {
+   "get": {
+    "summary": "Newest answers, one label if asked",
+    "security": []
+   }
+  },
+  "/api/stats": {
+   "get": {
+    "summary": "Totals per label and the average score",
+    "security": []
+   }
+  },
+  "/api/version": {
+   "get": {
+    "summary": "The app version and its feature routes",
+    "security": []
+   }
+  },
+  "/health": {
+   "get": {
+    "summary": "Is the app up?",
+    "security": []
+   }
+  },
+  "/hooks/partner": {
+   "post": {
+    "summary": "Signed webhook events from the partner, each once",
+    "security": []
+   }
+  },
+  "/metrics": {
+   "get": {
+    "summary": "Requests, errors, slowest call",
+    "security": []
+   }
+  },
+  "/ready": {
+   "get": {
+    "summary": "Can the app do its job? (store + settings)",
+    "security": []
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key"
+   }
+  }
+ }
+}
